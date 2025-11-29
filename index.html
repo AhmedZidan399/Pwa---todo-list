@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link href="CSS/main.css" rel="stylesheet" />
+    <link href="manifest_and_icons/manifest.json" rel="manifest" />
+    <!-- Inline styles were moved to CSS/main.css -->
+  </head>
+  <body>
+    <header>
+      <h1>To-Do List</h1>
+    </header>
+
+    <!-- Centered content wrapper -->
+    <main class="content-wrapper">
+      <div class="card">
+        <h2>Add New Task</h2>
+
+        <div class="form-row">
+          <label>Task title:</label>
+          <input
+            type="text"
+            id="titleInput"
+            placeholder="e.g. Buy groceries"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-row two">
+          <div>
+            <label>Hours:</label>
+            <input type="number" id="hoursInput" min="0" max="23" />
+          </div>
+          <div>
+            <label>Mins:</label>
+            <input type="number" id="minsInput" min="0" max="59" />
+          </div>
+        </div>
+
+        <div class="form-row three">
+          <div>
+            <label>Day:</label>
+            <select id="dayInput"></select>
+          </div>
+
+          <div>
+            <label>Month:</label>
+            <select id="monthInput"></select>
+          </div>
+
+          <div>
+            <label>Year:</label>
+            <select id="yearInput"></select>
+          </div>
+        </div>
+
+        <button id="addTaskBtn" class="add-btn btn btn--primary" type="button">
+          Add Task
+        </button>
+      </div>
+
+      <!-- Tasks / Preview Section -->
+      <section class="tasks-section">
+        <h3 class="task-preview-header">Upcoming Tasks</h3>
+        <div class="tasks-card">
+          <!-- Search and actions -->
+          <div class="tasks-actions">
+            <input
+              id="taskSearch"
+              class="task-search"
+              placeholder="Search tasks by title..."
+            />
+          </div>
+          <!-- Preview container -->
+          <div id="taskPreview" class="task-preview"></div>
+
+          <div class="task-lists">
+            <!-- Pending tasks -->
+            <div class="task-section">
+              <h4 class="task-section__title">Pending Tasks</h4>
+              <div id="pendingList" class="task-list pending-list"></div>
+            </div>
+
+            <!-- Ended/Completed tasks -->
+            <div class="task-section">
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                "
+              >
+                <h4 class="task-section__title">Ended Tasks</h4>
+                <button id="clearEndedBtn" class="btn btn--danger small">
+                  Clear Ended
+                </button>
+              </div>
+              <div id="endedList" class="task-list ended-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Edit Modal -->
+    <div
+      id="editModal"
+      class="modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="editModalTitle"
+    >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="editModalTitle">Edit Task</h3>
+          <button id="closeModal" class="btn small">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <label>Task title</label>
+            <input id="modalTitle" type="text" />
+          </div>
+          <div class="form-row two">
+            <div>
+              <label>Hours</label>
+              <input id="modalHours" type="number" min="0" max="23" />
+            </div>
+            <div>
+              <label>Mins</label>
+              <input id="modalMins" type="number" min="0" max="59" />
+            </div>
+          </div>
+          <div class="form-row three">
+            <div>
+              <label>Day</label>
+              <select id="modalDay"></select>
+            </div>
+            <div>
+              <label>Month</label>
+              <select id="modalMonth"></select>
+            </div>
+            <div>
+              <label>Year</label>
+              <select id="modalYear"></select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="saveModal" class="btn btn--primary">Save</button>
+          <button id="cancelModal" class="btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div
+      id="confirmModal"
+      class="modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirmTitle"
+    >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="confirmTitle">Confirm</h3>
+          <button id="closeConfirm" class="btn small">✕</button>
+        </div>
+        <div class="modal-body">
+          <p id="confirmMessage">Are you sure?</p>
+        </div>
+        <div class="modal-footer">
+          <button id="confirmCancel" class="btn">Cancel</button>
+          <button id="confirmOk" class="btn btn--danger">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div
+      id="toastContainer"
+      aria-live="polite"
+      aria-atomic="true"
+      class="toast-container"
+    ></div>
+
+    <!-- JS -->
+    <script src="JS/main.js"></script>
+  </body>
+</html>
